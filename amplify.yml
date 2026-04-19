@@ -1,0 +1,21 @@
+# AWS Amplify Hosting: branch env vars are merged into .env.production before `next build`
+# so server routes can read OPENAI_* at build/runtime. Set secrets with:
+#   zsh -ilc 'aws amplify update-branch --app-id <id> --branch-name <branch> --environment-variables OPENAI_API_KEY=$OPENAI_API_KEY,OPENAI_STRUCTURE_MODEL=gpt-4o'
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - env | grep -e '^OPENAI_API_KEY=' >> .env.production || true
+        - env | grep -e '^OPENAI_STRUCTURE_MODEL=' >> .env.production || true
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - node_modules/**

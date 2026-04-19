@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Knowledge Clusters | Luminal AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#004f54",
+                        "tertiary-fixed-dim": "#eac324",
+                        "on-primary-container": "#006970",
+                        "surface": "#111318",
+                        "on-surface": "#e2e2e8",
+                        "inverse-on-surface": "#2f3035",
+                        "tertiary": "#fff5de",
+                        "inverse-surface": "#e2e2e8",
+                        "on-secondary-fixed-variant": "#74009f",
+                        "on-background": "#e2e2e8",
+                        "surface-container-high": "#282a2e",
+                        "surface-container": "#1e2024",
+                        "background": "#111318",
+                        "tertiary-container": "#fed639",
+                        "secondary-fixed": "#f8d8ff",
+                        "on-tertiary-fixed-variant": "#554500",
+                        "secondary-fixed-dim": "#ebb2ff",
+                        "inverse-primary": "#006970",
+                        "on-secondary-container": "#fff6fc",
+                        "primary-container": "#00f0ff",
+                        "surface-bright": "#37393e",
+                        "on-primary-fixed": "#002022",
+                        "surface-container-highest": "#333539",
+                        "on-tertiary": "#3b2f00",
+                        "secondary": "#ebb2ff",
+                        "tertiary-fixed": "#ffe179",
+                        "surface-tint": "#00dbe9",
+                        "surface-container-lowest": "#0c0e12",
+                        "outline-variant": "#3b494b",
+                        "on-tertiary-fixed": "#231b00",
+                        "surface-dim": "#111318",
+                        "on-primary": "#00363a",
+                        "outline": "#849495",
+                        "surface-container-low": "#1a1c20",
+                        "on-tertiary-container": "#715d00",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#b9cacb",
+                        "secondary-container": "#b600f8",
+                        "on-secondary-fixed": "#320047",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#333539",
+                        "primary-fixed": "#7df4ff",
+                        "on-secondary": "#520072",
+                        "primary": "#dbfcff",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#00dbe9",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-orb {
+            background: linear-gradient(135deg, rgba(51, 53, 57, 0.4) 0%, rgba(17, 19, 24, 0.1) 100%);
+            backdrop-filter: blur(40px);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-orb::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#111318]/60 backdrop-blur-2xl shadow-[0px_10px_30px_rgba(0,240,255,0.03)] bg-gradient-to-b from-[#1a1c20] to-transparent">
+<div class="flex items-center justify-between px-10 py-5 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold bg-gradient-to-r from-[#dbfcff] to-[#00f0ff] bg-clip-text text-transparent font-['Space_Grotesk'] tracking-tight">Luminal AI</span>
+<nav class="hidden md:flex gap-8 text-sm font-medium">
+<a class="text-slate-400 hover:text-cyan-300 transition-colors duration-300" href="#">Dashboard</a>
+<a class="text-[#00f0ff] font-bold hover:text-cyan-300 transition-colors duration-300" href="#">Categories</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-lowest rounded-full px-4 py-2 focus-within:ring-1 focus-within:ring-cyan-500/30">
+<span class="material-symbols-outlined text-slate-400 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs w-48 text-on-surface-variant placeholder:text-slate-600" placeholder="Search insights..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-slate-400">
+<span class="material-symbols-outlined hover:text-cyan-300 cursor-pointer transition-colors duration-300">graphic_eq</span>
+<span class="material-symbols-outlined hover:text-cyan-300 cursor-pointer transition-colors duration-300">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex h-screen w-72 flex-col fixed left-0 top-0 bg-[#1a1c20] shadow-2xl shadow-cyan-900/10 pt-24 pb-8 space-y-6 z-40">
+<div class="px-8 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl overflow-hidden bg-surface-container-highest flex items-center justify-center">
+<img alt="AI Intelligence Core" class="w-full h-full object-cover" data-alt="futuristic circular glowing neon cyan circuit pattern icon on deep black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9Vju3IhaDfKU2wnWi7hEcBObvXsl1npRAZ9eygWcZLYyUylnOyCQFr7uuWXDzgGYhwnUBmTQ7EZg3c67PakucCcHLL3WcZLF4r5X6Zfyc24pbZIB6Cb4hhcxdfiilgzZVr9R_OlXp88zKJMmR64CrAopJZY8HCfPRTat8AaDK3ZRCRKwZLFGPmtegqkC__v2qaH2HUgfpKniF9m6GgGc_EhWmwhubWW1tnRDowsJduJERfWHsaergspb74Byg6uPIsavDEBceUCA"/>
+</div>
+<div>
+<h3 class="font-['Space_Grotesk'] font-bold text-white text-sm">Luminal</h3>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">Sonic Architect</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col flex-1">
+<a class="text-slate-500 px-6 py-3 font-['Manrope'] text-sm hover:bg-[#333539]/20 hover:text-white transition-all flex items-center gap-4" href="#">
+<span class="material-symbols-outlined text-xl">grid_view</span>
+                Dashboard
+            </a>
+<a class="bg-[#333539]/40 text-[#00f0ff] rounded-r-full border-l-4 border-[#00f0ff] px-6 py-3 font-['Manrope'] text-sm flex items-center gap-4" href="#">
+<span class="material-symbols-outlined text-xl">folder_open</span>
+                Categories
+            </a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full bg-gradient-to-r from-primary to-primary-fixed-dim text-on-primary font-bold py-3 rounded-full text-xs flex items-center justify-center gap-2 hover:shadow-[0px_0px_20px_rgba(0,219,233,0.3)] transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">mic</span>
+                Record Now
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-72 min-h-screen pt-32 pb-20 px-6 md:px-12 lg:px-20 bg-background relative overflow-hidden">
+<!-- Decorative Atmosphere -->
+<div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary-container/5 blur-[150px] rounded-full -mr-64 -mt-64 pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-secondary-container/5 blur-[120px] rounded-full -ml-32 -mb-32 pointer-events-none"></div>
+<div class="max-w-6xl mx-auto relative z-10">
+<!-- Editorial Header -->
+<header class="mb-16 space-y-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high outline-variant/15 border border-outline-variant/10">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed shadow-[0_0_8px_#ebb2ff]"></span>
+<span class="text-[10px] font-bold tracking-[0.2em] text-secondary-fixed-dim uppercase">Intelligence Core</span>
+</div>
+<h1 class="text-5xl md:text-7xl font-headline font-bold text-white tracking-tight leading-none">
+                    Knowledge <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Clusters</span>
+</h1>
+<p class="text-slate-400 max-w-xl text-lg font-light leading-relaxed">
+                    Explore your cognitive map. Your voice notes have been architecturally organized into high-density intelligence tiers.
+                </p>
+</header>
+<!-- Bento/Grid Clusters -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Category Card: Office -->
+<div class="glass-orb group cursor-pointer p-8 rounded-[2.5rem] flex flex-col justify-between min-h-[320px] transition-all duration-500 hover:translate-y-[-8px] hover:shadow-[0_24px_48px_rgba(0,219,233,0.08)] outline-variant/5 border border-white/5">
+<div class="flex justify-between items-start">
+<div class="p-4 rounded-2xl bg-surface-container-highest/50 text-primary transition-transform group-hover:scale-110 duration-500">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">work</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 tracking-tighter">CLUSTER 001</span>
+</div>
+<div>
+<h2 class="text-3xl font-headline font-bold text-white mb-2 group-hover:text-primary transition-colors">Office</h2>
+<div class="flex items-center gap-4">
+<span class="text-xs text-slate-400">42 Insights</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-surface-container border border-background flex items-center justify-center text-[8px] text-primary">AI</div>
+<div class="w-6 h-6 rounded-full bg-surface-container border border-background flex items-center justify-center text-[8px] text-secondary">UX</div>
+</div>
+</div>
+</div>
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-primary/5 blur-3xl rounded-full group-hover:bg-primary/20 transition-all"></div>
+</div>
+<!-- Category Card: Productivity -->
+<div class="glass-orb group cursor-pointer p-8 rounded-[2.5rem] flex flex-col justify-between min-h-[320px] transition-all duration-500 hover:translate-y-[-8px] hover:shadow-[0_24px_48px_rgba(0,219,233,0.08)] outline-variant/5 border border-white/5 lg:mt-12">
+<div class="flex justify-between items-start">
+<div class="p-4 rounded-2xl bg-surface-container-highest/50 text-secondary transition-transform group-hover:scale-110 duration-500">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 tracking-tighter">CLUSTER 002</span>
+</div>
+<div>
+<h2 class="text-3xl font-headline font-bold text-white mb-2 group-hover:text-secondary transition-colors">Productivity</h2>
+<div class="flex items-center gap-4">
+<span class="text-xs text-slate-400">128 Insights</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-secondary-container/20 text-secondary-fixed-dim">High Priority</span>
+</div>
+</div>
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-secondary/5 blur-3xl rounded-full group-hover:bg-secondary/20 transition-all"></div>
+</div>
+<!-- Category Card: Home -->
+<div class="glass-orb group cursor-pointer p-8 rounded-[2.5rem] flex flex-col justify-between min-h-[320px] transition-all duration-500 hover:translate-y-[-8px] hover:shadow-[0_24px_48px_rgba(0,219,233,0.08)] outline-variant/5 border border-white/5">
+<div class="flex justify-between items-start">
+<div class="p-4 rounded-2xl bg-surface-container-highest/50 text-tertiary-fixed-dim transition-transform group-hover:scale-110 duration-500">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">home</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 tracking-tighter">CLUSTER 003</span>
+</div>
+<div>
+<h2 class="text-3xl font-headline font-bold text-white mb-2 group-hover:text-tertiary-fixed-dim transition-colors">Home</h2>
+<div class="flex items-center gap-4">
+<span class="text-xs text-slate-400">18 Insights</span>
+</div>
+</div>
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-tertiary/5 blur-3xl rounded-full group-hover:bg-tertiary/20 transition-all"></div>
+</div>
+<!-- Category Card: Research -->
+<div class="glass-orb group cursor-pointer p-8 rounded-[2.5rem] flex flex-col justify-between min-h-[320px] transition-all duration-500 hover:translate-y-[-8px] hover:shadow-[0_24px_48px_rgba(0,219,233,0.08)] outline-variant/5 border border-white/5 lg:col-span-2">
+<div class="flex justify-between items-start">
+<div class="p-4 rounded-2xl bg-surface-container-highest/50 text-primary-fixed-dim transition-transform group-hover:scale-110 duration-500">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">biotech</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 tracking-tighter">CLUSTER 004</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="text-4xl font-headline font-bold text-white mb-2 group-hover:text-primary transition-colors">Deep Research</h2>
+<p class="text-sm text-slate-400 max-w-sm">Complex analysis of multi-track audio files and academic references.</p>
+</div>
+<div class="flex gap-2">
+<div class="h-1 w-8 rounded-full bg-primary/20 overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+<span class="text-[10px] text-primary uppercase font-bold tracking-widest">Active Processing</span>
+</div>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Category Card: Creative -->
+<div class="glass-orb group cursor-pointer p-8 rounded-[2.5rem] flex flex-col justify-between min-h-[320px] transition-all duration-500 hover:translate-y-[-8px] hover:shadow-[0_24px_48px_rgba(0,219,233,0.08)] outline-variant/5 border border-white/5 lg:-mt-12">
+<div class="flex justify-between items-start">
+<div class="p-4 rounded-2xl bg-surface-container-highest/50 text-secondary transition-transform group-hover:scale-110 duration-500">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">palette</span>
+</div>
+<span class="text-[10px] font-bold text-slate-500 tracking-tighter">CLUSTER 005</span>
+</div>
+<div>
+<h2 class="text-3xl font-headline font-bold text-white mb-2 group-hover:text-secondary transition-colors">Creative Ideas</h2>
+<div class="flex items-center gap-4">
+<span class="text-xs text-slate-400">89 Insights</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Editorial Section -->
+<section class="mt-32 pt-16 border-t border-outline-variant/10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h3 class="text-3xl font-headline font-bold text-white mb-6">Automated Synthesis</h3>
+<p class="text-slate-400 leading-relaxed mb-8">
+                            Our LLM-integrated sonic architect continuously re-evaluates the semantic relationships between your recordings. As your library grows, new clusters emerge organically.
+                        </p>
+<div class="flex items-center gap-6">
+<div class="flex flex-col">
+<span class="text-2xl font-headline font-bold text-primary">3,402</span>
+<span class="text-[10px] uppercase tracking-widest text-slate-500">Total Minutes</span>
+</div>
+<div class="w-px h-8 bg-outline-variant/20"></div>
+<div class="flex flex-col">
+<span class="text-2xl font-headline font-bold text-secondary">15</span>
+<span class="text-[10px] uppercase tracking-widest text-slate-500">Clusters Created</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-[2rem] p-1 overflow-hidden">
+<div class="bg-surface-container-lowest rounded-[1.8rem] p-8 relative">
+<div class="flex items-center justify-between mb-8">
+<h4 class="text-sm font-bold text-white font-headline tracking-widest">REAL-TIME WAVEFORM</h4>
+<span class="text-[10px] text-primary font-mono tracking-widest">SYNCING...</span>
+</div>
+<div class="flex items-end justify-center gap-1 h-32">
+<div class="w-1 bg-primary-container h-8 rounded-full"></div>
+<div class="w-1 bg-primary h-16 rounded-full"></div>
+<div class="w-1 bg-primary-fixed-dim h-24 rounded-full"></div>
+<div class="w-1 bg-secondary h-32 rounded-full"></div>
+<div class="w-1 bg-primary-fixed-dim h-20 rounded-full"></div>
+<div class="w-1 bg-primary h-12 rounded-full"></div>
+<div class="w-1 bg-primary-container h-28 rounded-full"></div>
+<div class="w-1 bg-secondary-fixed h-16 rounded-full shadow-[0_0_15px_rgba(248,216,255,0.4)]"></div>
+<div class="w-1 bg-primary-fixed-dim h-24 rounded-full"></div>
+<div class="w-1 bg-primary h-10 rounded-full"></div>
+<div class="w-1 bg-primary-container h-20 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Navigation for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-[#111318]/80 backdrop-blur-2xl px-6 py-4 flex items-center justify-around border-t border-outline-variant/5">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Dash</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#00f0ff]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Clusters</span>
+</a>
+<div class="w-12 h-12 -mt-12 bg-gradient-to-br from-primary to-primary-fixed-dim rounded-full flex items-center justify-center shadow-lg shadow-primary/20 border-4 border-background">
+<span class="material-symbols-outlined text-on-primary">mic</span>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">graphic_eq</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Audio</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Core</span>
+</a>
+</nav>
+</body></html>
