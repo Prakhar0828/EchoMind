@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { listSessions } from "@/lib/idb";
 import type { NoteSession } from "@/lib/note-types";
@@ -33,23 +34,25 @@ function formatTime(ts: number): string {
 }
 
 export function SessionLibrary() {
+  const pathname = usePathname();
   const [sessions, setSessions] = useState<NoteSession[] | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    async function load() {
-      const list = await listSessions();
+    void listSessions().then((list) => {
       if (!cancelled) setSessions(list);
-    }
-    void load();
-    function onFocus() {
-      void load();
-    }
-    window.addEventListener("focus", onFocus);
+    });
     return () => {
       cancelled = true;
-      window.removeEventListener("focus", onFocus);
     };
+  }, [pathname]);
+
+  useEffect(() => {
+    function onFocus() {
+      void listSessions().then(setSessions);
+    }
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
   }, []);
 
   const grouped = useMemo(() => {
