@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { SessionActionChecklist } from "@/components/SessionActionChecklist";
 import { getSession } from "@/lib/idb";
 import type { NoteSession } from "@/lib/note-types";
 
@@ -62,9 +63,14 @@ export function SessionDetail({ id }: { id: string }) {
       </Link>
 
       <header className="mt-8 space-y-4">
-        <p className="inline-flex items-center gap-2 rounded-full bg-surface-container-high px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-secondary-fixed-dim outline outline-1 outline-outline-variant/15">
-          <span className="h-1.5 w-1.5 rounded-full bg-secondary shadow-[0_0_8px_#ebb2ff]" />
-          Structured note
+        <p className="inline-flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-2 rounded-full bg-surface-container-high px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-secondary-fixed-dim outline outline-1 outline-outline-variant/15">
+            <span className="h-1.5 w-1.5 rounded-full bg-secondary shadow-[0_0_8px_#ebb2ff]" />
+            Structured note
+          </span>
+          <span className="rounded-full bg-primary-container/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-primary-container outline outline-1 outline-primary-container/25">
+            {session.category}
+          </span>
         </p>
         <h1 className="font-headline text-3xl font-bold tracking-tight text-on-background md:text-4xl">
           {session.title}
@@ -94,15 +100,13 @@ export function SessionDetail({ id }: { id: string }) {
           <h2 className="font-headline text-xl font-semibold text-secondary md:text-2xl">
             Action items
           </h2>
-          {session.actionItems.length === 0 ? (
-            <p className="mt-4 text-sm text-on-surface-variant">None detected.</p>
-          ) : (
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-on-surface-variant marker:text-secondary">
-              {session.actionItems.map((item, i) => (
-                <li key={i}>{item}</li>
-              ))}
-            </ul>
-          )}
+          <p className="mt-1 text-xs text-on-surface-variant">
+            Check items off as you complete them — progress is saved on this device.
+          </p>
+          <SessionActionChecklist
+            session={session}
+            onSaved={(next) => setSession(next)}
+          />
         </section>
 
         <details className="group rounded-2xl bg-surface-container-low px-5 py-4 outline outline-1 outline-outline-variant/10">

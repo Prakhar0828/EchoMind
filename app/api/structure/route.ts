@@ -1,12 +1,13 @@
 import OpenAI from "openai";
 import { z } from "zod";
+import { STRUCTURE_SYSTEM_PROMPT, wrapTranscriptForModel } from "@/lib/structure-prompt";
 import { structuredNoteResponseSchema } from "@/lib/structure-schema";
 import { getStructureModel, requireOpenAIApiKey } from "@/lib/server-env";
 
 export const dynamic = "force-dynamic";
 
 const bodySchema = z.object({
-  transcript: z.string().min(1, "transcript is required"),
+  transcript: z.string().min(1, "transcript is required").max(32000),
 });
 
 export async function POST(request: Request) {
@@ -27,25 +28,16 @@ export async function POST(request: Request) {
 
     const completion = await openai.chat.completions.create({
       model,
+      temperature: 0.2,
       response_format: { type: "json_object" },
       messages: [
         {
           role: "system",
-          content: `You turn voice transcripts into structured notes. Always respond with valid JSON only, matching this shape:
-{
-  "title": string (short meeting/note title),
-  "sections": array of { "heading": string, "content": string } — use 2–6 sections with clear distinct headings summarizing themes; content is markdown-friendly paragraphs or bullet lists,
-  "actionItems": string[] — concrete tasks only; empty array if none,
-  "tags": string[] — optional short topic tags
-}
-Rules:
-- Headings must be human-readable section titles (not generic like "Section 1").
-- Put narrative summary content in sections; do not duplicate full transcript verbatim unless needed for clarity.
-- actionItems must be imperative tasks (e.g. "Send deck to Priya by Friday") extracted from the transcript; no duplicates.`,
+          content: STRUCTURE_SYSTEM_PROMPT,
         },
         {
           role: "user",
-          content: transcript,
+          content: wrapTranscriptForModel(transcript),
         },
       ],
     });

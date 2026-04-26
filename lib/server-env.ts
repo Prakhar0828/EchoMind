@@ -9,3 +9,9 @@ export function requireOpenAIApiKey(): string {
 export function getStructureModel(): string {
   return process.env.OPENAI_STRUCTURE_MODEL ?? "gpt-4o";
 }
+
+/** Optional ISO-639-1 code (e.g. `en`) passed to Whisper — reduces wrong-language noise. */
+export function getWhisperLanguage(): string | undefined {
+  const v = process.env.WHISPER_LANGUAGE?.trim();
+  return v || undefined;
+}

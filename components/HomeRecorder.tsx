@@ -2,9 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { actionStringsToItems } from "@/lib/action-items";
+import { normalizeCategory } from "@/lib/categories";
 import { saveSession } from "@/lib/idb";
 import type { NoteSession } from "@/lib/note-types";
-import { MAX_RECORDING_MS } from "@/lib/recording-constants";
+import { MAX_RECORDING_MS, MIN_RECORDING_MS } from "@/lib/recording-constants";
 import { MicIcon, StopIcon } from "@/components/icons";
 
 type Phase =
@@ -81,8 +83,20 @@ export function HomeRecorder() {
     });
   }, []);
 
+  const assertMinRecordingDuration = useCallback(() => {
+    const start = startedAtRef.current;
+    if (!start) return;
+    const elapsed = Date.now() - start;
+    if (elapsed < MIN_RECORDING_MS) {
+      throw new Error(
+        `Speak for at least ${Math.ceil(MIN_RECORDING_MS / 1000)} seconds before stopping — very short clips often produce wrong text.`,
+      );
+    }
+  }, []);
+
   const processBlob = useCallback(
     async (blob: Blob) => {
+      assertMinRecordingDuration();
       setPhase("transcribing");
       setErrorMessage(null);
 
@@ -135,6 +149,7 @@ export function HomeRecorder() {
         sections: NoteSession["sections"];
         actionItems: string[];
         tags?: string[];
+        category?: string;
       };
 
       const id =
@@ -149,8 +164,11 @@ export function HomeRecorder() {
         transcript,
         title: data.title,
         sections: Array.isArray(data.sections) ? data.sections : [],
-        actionItems: Array.isArray(data.actionItems) ? data.actionItems : [],
+        actionItems: actionStringsToItems(
+          Array.isArray(data.actionItems) ? data.actionItems : [],
+        ),
         tags: Array.isArray(data.tags) ? data.tags : [],
+        category: normalizeCategory(String(data.category ?? "General")),
       };
 
       await saveSession(session);
@@ -158,7 +176,7 @@ export function HomeRecorder() {
       setElapsedMs(0);
       router.push(`/session/${id}`);
     },
-    [router],
+    [assertMinRecordingDuration, router],
   );
 
   const startRecording = useCallback(async () => {

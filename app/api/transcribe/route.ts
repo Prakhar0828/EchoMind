@@ -1,6 +1,6 @@
 import OpenAI from "openai";
 import { toFile } from "openai/uploads";
-import { requireOpenAIApiKey } from "@/lib/server-env";
+import { getWhisperLanguage, requireOpenAIApiKey } from "@/lib/server-env";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -23,13 +23,15 @@ export async function POST(request: Request) {
     const openai = new OpenAI({ apiKey });
     const file = await toFile(buffer, "recording.webm", { type: mime });
 
+    const lang = getWhisperLanguage();
     const transcription = await openai.audio.transcriptions.create({
       file,
       model: "whisper-1",
+      ...(lang ? { language: lang } : {}),
     });
 
     const transcript =
-      typeof transcription.text === "string" ? transcription.text : "";
+      typeof transcription.text === "string" ? transcription.text.trim() : "";
     return Response.json({ transcript });
   } catch (e) {
     const message = e instanceof Error ? e.message : "Transcription failed";

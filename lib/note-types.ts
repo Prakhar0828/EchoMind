@@ -1,6 +1,14 @@
+import type { NoteCategory } from "./categories";
+
 export type NoteSection = {
   heading: string;
   content: string;
+};
+
+export type ActionItem = {
+  id: string;
+  text: string;
+  done: boolean;
 };
 
 export type NoteSession = {
@@ -10,6 +18,7 @@ export type NoteSession = {
   transcript: string;
   title: string;
   sections: NoteSection[];
-  actionItems: string[];
+  actionItems: ActionItem[];
   tags: string[];
+  category: NoteCategory;
 };
